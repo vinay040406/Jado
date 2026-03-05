@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Quintessential&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  /* Text Sizes */
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+a {
+  cursor: pointer;
+  white-space: nowrap;
+  color: #4c4c4c;
+}
+a:hover {
+  text-decoration: underline;
+}
+p,
+li {
+  white-space: nowrap;
+  font-family: "Red Hat Text", sans-serif;
+  font-weight: var(--weight-normal);
+  cursor: pointer;
+}
+
+li {
+  color: #4c4c4c;
+  list-style: none;
+}
+li:hover {
+  text-decoration: underline;
+}
+h1 {
+  font-family: "Quintessential";
+  line-height: 120%;
+}
+
+h2 {
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 24px;
+}
+p {
+  line-height: 150%;
+  white-space: wrap;
+}
+button {
+  white-space: nowrap;
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
+  font-family: "Red Hat Text", sans-serif;
+}
+
+textarea {
+  padding-inline: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+}
+
+svg {
+  cursor: pointer;
+}
+
+@media (max-width: 767.98px) {
+  .menu {
+    flex-direction: column;
+    position: fixed;
+    gap: 7vh;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(20px);
+    background: transparent;
+    /* background-color: #ef7d00; */
+    transition: all 150ms linear;
+    font-size: 25px;
+  }
+  .show {
+    right: 0;
+  }
+}
