@@ -2,39 +2,63 @@
 
 @import "tailwindcss";
 
-:root {
-  /* Text Sizes */
-  --text-sm: 14px;
-  --text-md: 16px;
-  --text-lg: 20px;
-  --text-xl: 24px;
-  --text-2xl: 32px;
-
-  /* Font Weights */
-  --weight-light: 300;
-  --weight-normal: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+@theme {
+  --text-3xl-custom: 40px;
+  --text-4xl-custom: 48px;
+  --text-5xl-custom: 64px;
 }
 
 * {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background: #ef7d00;
+  color: white;
+}
+
 a {
-  cursor: pointer;
-  white-space: nowrap;
-  color: #4c4c4c;
+  position: relative;
 }
-a:hover {
-  text-decoration: underline;
+a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ef7d00;
+  transition: width 0.3s ease;
 }
-p,
+
+a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ef7d00;
+  transition: width 0.3s ease;
+}
+
+a:hover::before {
+  width: 100%;
+}
+a.active::after {
+  width: 100%;
+}
+
+a,
 li {
   white-space: nowrap;
+}
+/* a {
+  color: #4c4c4c;
+} */
+p,
+li {
   font-family: "Red Hat Text", sans-serif;
-  font-weight: var(--weight-normal);
   cursor: pointer;
 }
 
@@ -42,9 +66,11 @@ li {
   color: #4c4c4c;
   list-style: none;
 }
+
 li:hover {
   text-decoration: underline;
 }
+
 h1 {
   font-family: "Quintessential";
   line-height: 120%;
@@ -58,11 +84,11 @@ p {
   line-height: 150%;
   white-space: wrap;
 }
+
 button {
   white-space: nowrap;
   cursor: pointer;
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-md);
+  font-weight: 600;
   font-family: "Red Hat Text", sans-serif;
 }
 
@@ -91,11 +117,14 @@ svg {
     justify-content: center;
     backdrop-filter: blur(20px);
     background: transparent;
-    /* background-color: #ef7d00; */
     transition: all 150ms linear;
     font-size: 25px;
   }
   .show {
     right: 0;
+  }
+  a,
+  li {
+    white-space: wrap;
   }
 }

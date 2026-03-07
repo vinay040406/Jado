@@ -1,15 +1,15 @@
-import React from "react";
-import { TranslationData } from "../../utils/Helper";
+import { TRANSLATION_DATA } from "../../utils/Helper";
+import Icons from "../common/Icons";
 
 const TranslationCard = () => {
-  return TranslationData.map((card, index) => (
+  return TRANSLATION_DATA.map((card, index) => (
     <div
       key={index}
-      className="p-6 flex flex-col gap-12 max-w-91 w-full rounded-3xl border border-[#1D1F261F] hover:shadow-[-10px_0_50px_0_rgba(0,0,0,0.06)] hover:border-transparent duration-300 ease-in-out transition-all "
+      className="p-6 flex group flex-col gap-12 max-w-91 w-full rounded-3xl border border-[#1D1F261F] hover:shadow-[-10px_0_50px_0_rgba(0,0,0,0.06)] hover:border-transparent duration-300 ease-in-out transition-all "
     >
       <div className="flex gap-5 flex-col">
-        {card.svg}
-        <h2 className="whitespace-nowrap font-semibold">{card.heading}</h2>
+        <Icons icon={card.svg} pathClass={"group-hover:fill-[#EF2D00]"} />
+        <h2 className="md:whitespace-nowrap font-semibold">{card.heading}</h2>
         <div className="flex  gap-2 flex-wrap">
           {card.infos.map((info, index) => (
             <span

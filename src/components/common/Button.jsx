@@ -1,7 +1,5 @@
-import React from "react";
-
 const Button = ({ text, btnCss }) => {
-  return <button className={`${btnCss}`}>{text}</button>;
+  return <button className={`${btnCss} duration-200 ease`}>{text}</button>;
 };
 
 export default Button;

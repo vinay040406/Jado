@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useState, useRef } from "react";
 import Button from "./Button";
+import Swal from "sweetalert2";
+import emailjs from "@emailjs/browser";
 
 const Form = ({
   title,
@@ -13,19 +15,21 @@ const Form = ({
   parentCss,
 }) => {
   const [formData, setFormData] = useState({
-    username: "",
+    name: "",
     email: "",
     message: "",
     company: "",
   });
+
+  const form = useRef();
+
   const [error, setError] = useState(false);
-  const [sweetAlert, setSweetAlert] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (
-      formData.username === "" ||
+      formData.name === "" ||
       formData.email === "" ||
       formData.message === ""
     ) {
@@ -33,28 +37,34 @@ const Form = ({
       return;
     } else {
       setFormData({
-        username: "",
+        name: "",
         email: "",
         message: "",
         company: "",
       });
 
       setError(false);
-
-      const sweetAlertTimeout = setTimeout(() => {
-        setSweetAlert(true);
-      }, 1000);
-
       setTimeout(() => {
-        setSweetAlert(false);
-        clearTimeout(sweetAlertTimeout);
-      }, 4000);
+        Swal.fire({
+          icon: "success",
+          title: "success",
+          text: "Message Sent Successfully",
+          timer: 2000,
+        });
+      }, 200);
+
+      emailjs.sendForm("service_ytj9b5v", "template_pb3vw91", form.current, {
+        publicKey: "lj1COJ7x38fGs-1wp",
+      });
     }
   };
 
   return (
-    <div className={`p-2 bg-[#f3e7d3] rounded-2xl z-10 ${parentCss}`}>
+    <div
+      className={`p-2 z-40 bg-white/30 backdrop:blur(10px) shadow-[10px_10px_20px_0px_#00000033)] rounded-2xl  ${parentCss}`}
+    >
       <form
+        ref={form}
         onSubmit={handleSubmit}
         className={`${formCss} p-4 flex flex-col gap-4 bg-white rounded-2xl`}
       >
@@ -95,17 +105,16 @@ const Form = ({
             {error && formData[field.name] === "" && (
               <p className="text-base text-red-500">{field.name} is required</p>
             )}
+            {error && formData[field.name].includes(Number) && (
+              <p className="text-base text-red-500">
+                {field.name} must be in alphabets
+              </p>
+            )}
           </div>
         ))}
 
         <Button type="submit" text={buttonText} btnCss={btnCss} />
       </form>
-
-      {sweetAlert && (
-        <h2 className="text-[48px] fixed top-0 left-0 z-101 text-white bg-[#EF7D00] font-semibold h-screen w-screen flex justify-center items-center">
-          Message Sent Successfully
-        </h2>
-      )}
     </div>
   );
 };
